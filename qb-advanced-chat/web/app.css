@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+:root{
+  --bg: #0b0f14;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #38bdf8;
+  --radius: 12px;
+}
+*{ box-sizing: border-box; }
+html,body,#app{ height:100%; margin:0; }
+body{ font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial; background: transparent; }
+
+.chat{
+  position: absolute; bottom: 2%; left: 1%; width: 36vw; max-height: 50vh;
+  background: linear-gradient(180deg, rgba(17,24,39,0.95), rgba(15,23,42,0.95));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  display:flex; flex-direction: column; overflow: hidden;
+}
+.header{
+  display:flex; align-items:center; justify-content: space-between; padding: 10px 12px; background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.brand{ color: var(--text); font-weight: 600; letter-spacing: .2px; }
+.channels{ display:flex; gap: 6px; }
+.channel-pill{
+  padding: 4px 8px; background: #0b1220; color: var(--muted); border-radius: 999px; cursor: pointer; border: 1px solid rgba(255,255,255,0.06); font-size: 12px;
+}
+.channel-pill.active{ color: var(--text); background: #0d182d; border-color: rgba(255,255,255,0.16); }
+
+.messages{ flex: 1; overflow-y: auto; padding: 10px; display:flex; flex-direction: column; gap: 6px; }
+.message{ display:flex; gap: 8px; align-items:flex-start; }
+.badge{ font-size: 11px; padding: 2px 6px; border-radius: 6px; opacity: .95; color: #0b0f14; font-weight: 600; }
+.author{ color: var(--text); font-weight: 600; }
+.content{ color: var(--text); opacity: .95; }
+.meta{ color: var(--muted); font-size: 11px; }
+
+.input{ display:flex; gap:8px; padding: 10px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.06); }
+#textbox{ flex:1; padding: 10px 12px; background: #0b1220; color: var(--text); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; outline:none; }
+#send{ padding: 10px 12px; background: var(--accent); border:none; color: #072a36; border-radius: 10px; font-weight: 700; cursor:pointer; }
+.prefix{ color: var(--muted); padding: 10px 8px; border-radius: 10px; background: #0b1220; border: 1px solid rgba(255,255,255,0.08); }
+
+.message-row{ background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 8px; }
+.message-row .top{ display:flex; align-items:center; gap: 8px; }
+
+::-webkit-scrollbar{ width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb{ background: rgba(255,255,255,0.12); border-radius: 999px; }
