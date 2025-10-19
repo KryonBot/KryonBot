@@ -1,38 +1,197 @@
+# Chat Avanzado para QBCore
 
+Un sistema de chat moderno, avanzado y completamente funcional para servidores FiveM con QBCore.
 
-<img alt="Night Coding" src="./assets/Hand%20Wave.gif" width='40' align="left"/><h2>Hey there! I'm Kryon</h2>
+## 🚀 Características
 
-<!-- ## 👋 &nbsp;Hey there! I'm Aditya -->
+### ✨ Interfaz Moderna
+- **Diseño responsivo** con tema oscuro/claro
+- **Animaciones suaves** y efectos visuales
+- **Interfaz intuitiva** fácil de usar
+- **Tema personalizable** (oscuro, claro, automático)
 
-### 👨🏻‍💻 &nbsp;About Me
+### 💬 Canales de Chat
+- **Local** - Chat de proximidad (15m de rango)
+- **Global** - Chat de todo el servidor
+- **OOC** - Out of Character
+- **Acción** - Comando /me para acciones
+- **Descripción** - Comando /do para descripciones
+- **Admin** - Solo administradores
+- **Policía** - Solo miembros de la policía
+- **EMS** - Solo personal médico
+- **Mecánico** - Solo mecánicos
 
-💡  &nbsp;I'm passionate about exploring new technologies and creating custom software solutions, as well as quick hacks that solve specific problems.\
-🎮  &nbsp;I currently focus on FiveM server development and custom scripting for unique role-playing experiences.\
-🌐  &nbsp;I also work in full-stack web development, creating modern and functional interfaces for personal and client projects.\
-📚  &nbsp;I'm constantly learning, especially in areas such as server resource optimization, web security, and process automation.\
-🎨  &nbsp;In my free time, I like to experiment with graphic design and work on small creative projects that mix code and art.\
-💬  &nbsp;I'm open to collaborations, free consultations, and interesting conversations about development, the gaming community, and technology.
+### 🎯 Funcionalidades Avanzadas
+- **Sistema de emojis** con conversión automática
+- **Menciones** con notificaciones (@usuario)
+- **Autocompletado** de comandos y jugadores
+- **Historial de mensajes** con navegación
+- **Efectos de sonido** configurables
+- **Animaciones** de escritura
+- **Sistema de permisos** por trabajo/rango
 
-<img alt="Night Coding" src="https://raw.githubusercontent.com/AVS1508/AVS1508/master/assets/Night-Coding.gif" align="right"/>
+### 🛠️ Comandos de Administración
+- `/mute [id] [tiempo]` - Silenciar jugador
+- `/unmute [id]` - Desilenciar jugador
+- `/clearchat` - Limpiar chat global
+- `/announce [mensaje]` - Anuncio global
+- `/pm [id] [mensaje]` - Mensaje privado
+- `/report [id] [razón]` - Reportar jugador
 
-### 🛠 &nbsp;Tech Stack
+### 🎨 Personalización
+- **Configuración en tiempo real**
+- **Múltiples temas** visuales
+- **Sonidos personalizables**
+- **Animaciones opcionales**
+- **Notificaciones configurables**
 
-![Python](https://img.shields.io/badge/-Python-05122A?style=flat&logo=python)&nbsp;
-![JavaScript](https://img.shields.io/badge/-JavaScript-05122A?style=flat&logo=javascript)&nbsp;
-![Node.js](https://img.shields.io/badge/-Node.js-05122A?style=flat&logo=node.js)&nbsp;
-![HTML](https://img.shields.io/badge/-HTML-05122A?style=flat&logo=HTML5)&nbsp;
-![CSS](https://img.shields.io/badge/-CSS-05122A?style=flat&logo=CSS3&logoColor=1572B6)&nbsp;
-![GitHub](https://img.shields.io/badge/-GitHub-05122A?style=flat&logo=github)&nbsp;
-![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-05122A?style=flat&logo=visual-studio-code&logoColor=007ACC)&nbsp;
+## 📦 Instalación
 
-### ⚙️ &nbsp;GitHub Analytics
+1. **Descargar el script** y colocarlo en la carpeta `resources`
+2. **Asegurarse** de tener QBCore y oxmysql instalados
+3. **Agregar** `ensure qb-chat` al `server.cfg`
+4. **Reiniciar** el servidor
 
-<p align="center">
-<a href="https://github.com/AVS1508">
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=AVS1508&show_icons=true&theme=algolia&include_all_commits=true&count_private=true"/>
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=AVS1508&layout=compact&langs_count=8&theme=algolia"/>
-</a>
-</p>
+## ⚙️ Configuración
 
+### Archivo `config.lua`
+```lua
+-- Configuración general
+Config.Debug = false
+Config.MaxMessageLength = 200
+Config.MaxHistoryMessages = 100
+Config.ChatFadeTime = 300000 -- 5 minutos
+Config.EnableSounds = true
+Config.EnableAnimations = true
+```
 
-Last Edited on: 11/12/2020
+### Canales personalizables
+Puedes modificar los canales en `config.lua`:
+```lua
+Config.Channels = {
+    ['local'] = {
+        name = 'Local',
+        color = '#ffffff',
+        range = 15.0,
+        command = 'local',
+        description = 'Chat local (15m de rango)'
+    },
+    -- Más canales...
+}
+```
+
+## 🎮 Uso
+
+### Comandos Básicos
+- **T** - Abrir/cerrar chat
+- **Y** - Chat local
+- **U** - Chat OOC
+- **Enter** - Enviar mensaje
+- **Escape** - Cerrar sugerencias
+- **Tab** - Navegar sugerencias
+
+### Comandos de Chat
+- `/local [mensaje]` - Chat local
+- `/global [mensaje]` - Chat global
+- `/ooc [mensaje]` - Out of Character
+- `/me [acción]` - Acción de personaje
+- `/do [descripción]` - Descripción de entorno
+- `/clear` - Limpiar historial
+- `/chat` - Abrir/cerrar chat
+
+### Emojis Soportados
+- `:)` 😊
+- `:(` 😢
+- `:D` 😃
+- `:P` 😛
+- `:o` 😮
+- `:|` 😐
+- `:/` 😕
+- `:*` 😘
+- `<3` ❤️
+- `:thumbsup:` 👍
+- `:thumbsdown:` 👎
+- `:fire:` 🔥
+- `:100:` 💯
+- `:ok:` 👌
+- `:clap:` 👏
+
+## 🔧 Personalización Avanzada
+
+### Agregar Nuevos Canales
+```lua
+-- En config.lua
+Config.Channels['nuevo_canal'] = {
+    name = 'Nuevo Canal',
+    color = '#ff6b6b',
+    range = 0.0, -- 0 = global
+    command = 'nuevo',
+    description = 'Descripción del canal',
+    permission = 'admin' -- Opcional
+}
+```
+
+### Agregar Nuevos Emojis
+```lua
+-- En config.lua
+Config.Emojis[':nuevo:'] = '🆕'
+```
+
+### Personalizar Colores
+```lua
+-- En config.lua
+Config.RankColors = {
+    ['user'] = '#ffffff',
+    ['mod'] = '#00ff00',
+    ['admin'] = '#ff0000',
+    ['owner'] = '#ff00ff'
+}
+```
+
+## 🐛 Solución de Problemas
+
+### El chat no se abre
+- Verificar que QBCore esté funcionando
+- Comprobar la consola del servidor por errores
+- Asegurarse de que el recurso esté iniciado
+
+### Los sonidos no funcionan
+- Verificar que `Config.EnableSounds = true`
+- Comprobar que los archivos de sonido estén en `html/sounds/`
+
+### Los permisos no funcionan
+- Verificar la configuración de trabajos en QBCore
+- Comprobar que los permisos estén configurados correctamente
+
+## 📝 Changelog
+
+### v1.0.0
+- ✨ Lanzamiento inicial
+- 💬 Sistema de chat completo
+- 🎨 Interfaz moderna
+- 🛠️ Comandos de administración
+- 🎯 Funcionalidades avanzadas
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+1. Fork el proyecto
+2. Crea una rama para tu feature
+3. Commit tus cambios
+4. Push a la rama
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## 👥 Soporte
+
+Para soporte y preguntas:
+- Abre un issue en GitHub
+- Contacta al desarrollador
+- Únete al servidor de Discord
+
+---
+
+**¡Disfruta del mejor sistema de chat para QBCore!** 🎉

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Avanzado QBCore</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="chat-container" class="chat-container hidden">
+        <!-- Header del chat -->
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fas fa-comments"></i>
+                <span>Chat Avanzado</span>
+            </div>
+            <div class="chat-controls">
+                <button id="minimize-btn" class="control-btn">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button id="close-btn" class="control-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs de canales -->
+        <div class="channel-tabs">
+            <div class="tab active" data-channel="local">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Local</span>
+            </div>
+            <div class="tab" data-channel="global">
+                <i class="fas fa-globe"></i>
+                <span>Global</span>
+            </div>
+            <div class="tab" data-channel="ooc">
+                <i class="fas fa-comment"></i>
+                <span>OOC</span>
+            </div>
+            <div class="tab" data-channel="me">
+                <i class="fas fa-user"></i>
+                <span>Acción</span>
+            </div>
+            <div class="tab" data-channel="do">
+                <i class="fas fa-eye"></i>
+                <span>Descripción</span>
+            </div>
+            <div class="tab admin-only" data-channel="admin">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin</span>
+            </div>
+            <div class="tab job-only" data-channel="police">
+                <i class="fas fa-badge"></i>
+                <span>Policía</span>
+            </div>
+            <div class="tab job-only" data-channel="ems">
+                <i class="fas fa-ambulance"></i>
+                <span>EMS</span>
+            </div>
+            <div class="tab job-only" data-channel="mechanic">
+                <i class="fas fa-wrench"></i>
+                <span>Mecánico</span>
+            </div>
+        </div>
+
+        <!-- Área de mensajes -->
+        <div class="messages-container">
+            <div id="messages-list" class="messages-list">
+                <!-- Los mensajes se insertarán aquí dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Área de entrada -->
+        <div class="input-container">
+            <div class="input-wrapper">
+                <div class="channel-indicator">
+                    <span id="current-channel">Local</span>
+                </div>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="message-input" 
+                        placeholder="Escribe tu mensaje aquí..."
+                        maxlength="200"
+                        autocomplete="off"
+                    >
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Sugerencias de autocompletado -->
+            <div id="suggestions" class="suggestions hidden">
+                <!-- Las sugerencias se mostrarán aquí -->
+            </div>
+        </div>
+
+        <!-- Barra de estado -->
+        <div class="status-bar">
+            <div class="player-info">
+                <span id="player-name">Jugador</span>
+                <span id="player-job">Sin trabajo</span>
+            </div>
+            <div class="message-count">
+                <span id="message-count">0/200</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notifications" class="notifications">
+        <!-- Las notificaciones aparecerán aquí -->
+    </div>
+
+    <!-- Modal de configuración -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Configuración del Chat</h3>
+                <button id="close-settings" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="sound-enabled" checked>
+                        <span>Efectos de sonido</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="animations-enabled" checked>
+                        <span>Animaciones</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="notifications-enabled" checked>
+                        <span>Notificaciones</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <span>Tema:</span>
+                        <select id="theme-select">
+                            <option value="dark">Oscuro</option>
+                            <option value="light">Claro</option>
+                            <option value="auto">Automático</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings" class="btn btn-primary">Guardar</button>
+                <button id="cancel-settings" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
