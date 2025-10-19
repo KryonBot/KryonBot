@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QBCore Advanced Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="chat-container" class="chat-container">
+        <!-- Header del chat -->
+        <div class="chat-header">
+            <div class="header-left">
+                <i class="fas fa-comments"></i>
+                <span class="chat-title">Chat</span>
+            </div>
+            <div class="header-right">
+                <button id="clear-btn" class="header-btn" title="Limpiar chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button id="settings-btn" class="header-btn" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button id="minimize-btn" class="header-btn" title="Minimizar">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Área de mensajes -->
+        <div id="messages-container" class="messages-container">
+            <div id="messages" class="messages">
+                <!-- Los mensajes se agregarán dinámicamente aquí -->
+            </div>
+        </div>
+
+        <!-- Input del chat -->
+        <div id="chat-input-container" class="chat-input-container">
+            <div class="input-wrapper">
+                <div class="input-prefix">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <input type="text" id="chat-input" class="chat-input" placeholder="Escribe un mensaje o comando..." maxlength="255" autocomplete="off">
+                <div class="input-actions">
+                    <button id="emoji-btn" class="input-btn" title="Emojis">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <button id="send-btn" class="input-btn send-btn" title="Enviar">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Sugerencias de comandos -->
+            <div id="suggestions" class="suggestions">
+                <!-- Las sugerencias se mostrarán aquí -->
+            </div>
+        </div>
+
+        <!-- Panel de configuración -->
+        <div id="settings-panel" class="settings-panel">
+            <div class="settings-header">
+                <h3>Configuración del Chat</h3>
+                <button id="close-settings" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enable-sounds" checked>
+                        <span class="checkmark"></span>
+                        Habilitar sonidos
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enable-timestamps" checked>
+                        <span class="checkmark"></span>
+                        Mostrar timestamps
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enable-animations" checked>
+                        <span class="checkmark"></span>
+                        Animaciones
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label for="chat-opacity">Opacidad del chat:</label>
+                    <input type="range" id="chat-opacity" min="0.3" max="1" step="0.1" value="0.9">
+                    <span id="opacity-value">90%</span>
+                </div>
+                <div class="setting-group">
+                    <label for="font-size">Tamaño de fuente:</label>
+                    <input type="range" id="font-size" min="12" max="18" step="1" value="14">
+                    <span id="font-size-value">14px</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de emojis -->
+        <div id="emoji-panel" class="emoji-panel">
+            <div class="emoji-header">
+                <h4>Emojis</h4>
+                <button id="close-emoji" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="emoji-content">
+                <div class="emoji-category">
+                    <div class="emoji-grid">
+                        <span class="emoji" data-emoji="😀">😀</span>
+                        <span class="emoji" data-emoji="😂">😂</span>
+                        <span class="emoji" data-emoji="😎">😎</span>
+                        <span class="emoji" data-emoji="😍">😍</span>
+                        <span class="emoji" data-emoji="🤔">🤔</span>
+                        <span class="emoji" data-emoji="😢">😢</span>
+                        <span class="emoji" data-emoji="😡">😡</span>
+                        <span class="emoji" data-emoji="👍">👍</span>
+                        <span class="emoji" data-emoji="👎">👎</span>
+                        <span class="emoji" data-emoji="❤️">❤️</span>
+                        <span class="emoji" data-emoji="🔥">🔥</span>
+                        <span class="emoji" data-emoji="💯">💯</span>
+                        <span class="emoji" data-emoji="🎉">🎉</span>
+                        <span class="emoji" data-emoji="⚡">⚡</span>
+                        <span class="emoji" data-emoji="💀">💀</span>
+                        <span class="emoji" data-emoji="🤝">🤝</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador de escritura -->
+        <div id="typing-indicator" class="typing-indicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="typing-text">Alguien está escribiendo...</span>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notifications" class="notifications">
+        <!-- Las notificaciones aparecerán aquí -->
+    </div>
+
+    <!-- Overlay para modales -->
+    <div id="overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

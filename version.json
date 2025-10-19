@@ -1,0 +1,43 @@
+{
+    "version": "1.0.0",
+    "name": "QBCore Advanced Chat",
+    "description": "Sistema de chat avanzado y moderno para QBCore",
+    "author": "Tu Nombre",
+    "repository": "https://github.com/tu-usuario/qb-advancedchat",
+    "license": "MIT",
+    "fivem_version": "5848",
+    "qbcore_version": "1.0.0+",
+    "dependencies": {
+        "required": [
+            "qb-core"
+        ],
+        "optional": [
+            "oxmysql"
+        ]
+    },
+    "features": [
+        "Chat local con rango configurable",
+        "Comandos de roleplay (/me, /do, /try)",
+        "Sistema anti-spam integrado",
+        "Interfaz moderna con glassmorphism",
+        "Panel de configuración personalizable",
+        "Soporte para emojis",
+        "Sistema de permisos basado en QBCore",
+        "Comandos de administración",
+        "Logs detallados",
+        "Sonidos personalizables",
+        "Responsive design",
+        "Animaciones suaves"
+    ],
+    "changelog": {
+        "1.0.0": [
+            "Lanzamiento inicial",
+            "Sistema de chat completo",
+            "Interfaz moderna implementada",
+            "Comandos básicos de roleplay",
+            "Sistema anti-spam",
+            "Panel de configuración",
+            "Soporte para múltiples rangos de comandos"
+        ]
+    }
+}
