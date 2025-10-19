@@ -1,0 +1,76 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                QB-ADVANCEDCHAT - ESTRUCTURA                   ║
+╚═══════════════════════════════════════════════════════════════╝
+
+qb-advancedchat/
+│
+├── 📋 ARCHIVOS PRINCIPALES
+│   ├── fxmanifest.lua (435 bytes) - Manifest de FiveM
+│   ├── config.lua (3.8 KB) - Configuración completa
+│   ├── .gitignore (173 bytes) - Ignorar archivos git
+│   └── LICENSE (1.1 KB) - Licencia MIT
+│
+├── 💻 CÓDIGO FUENTE
+│   ├── server/
+│   │   └── main.lua (264 líneas) - Lógica del servidor
+│   │       • Sistema de permisos
+│   │       • Registro de comandos dinámico
+│   │       • Sistema de proximidad
+│   │       • Procesamiento de emojis
+│   │       • Logs de mensajes
+│   │
+│   ├── client/
+│   │   └── main.lua (198 líneas) - Lógica del cliente
+│   │       • Control del chat
+│   │       • Eventos de red
+│   │       • Comandos de teclado
+│   │       • Integración con NUI
+│   │
+│   └── html/
+│       ├── index.html (59 líneas) - Estructura UI
+│       ├── style.css (474 líneas) - Estilos modernos
+│       │   • Glassmorphism design
+│       │   • Animaciones CSS
+│       │   • Colores personalizados
+│       │   • Responsive layout
+│       │
+│       ├── script.js (285 líneas) - Interactividad
+│       │   • Manejo de mensajes
+│       │   • Sistema de sugerencias
+│       │   • Eventos de teclado
+│       │   • Comunicación con Lua
+│       │
+│       └── sounds/
+│           └── notification.ogg - Sonidos (placeholder)
+│
+└── 📚 DOCUMENTACIÓN
+    ├── README.md (6.3 KB) - Documentación principal
+    ├── INSTALACION.md (5.0 KB) - Guía de instalación
+    ├── COMANDOS.md (14+ KB) - Lista completa de comandos
+    ├── CHANGELOG.md (4.8 KB) - Registro de cambios
+    ├── OVERVIEW.md (9+ KB) - Resumen visual
+    └── ESTRUCTURA.txt - Este archivo
+
+═══════════════════════════════════════════════════════════════
+
+📊 ESTADÍSTICAS:
+• Total archivos: 15
+• Tamaño: ~140 KB
+• Líneas de código: ~1,459
+• Comandos: 13+
+• Animaciones CSS: 10+
+• Documentación: 6 archivos
+
+✨ CARACTERÍSTICAS:
+✓ Interfaz moderna y elegante
+✓ Sistema de proximidad
+✓ 13+ comandos configurados
+✓ Sistema de permisos
+✓ Emojis automáticos
+✓ Sugerencias inteligentes
+✓ Completamente personalizable
+✓ Documentación exhaustiva
+
+🚀 LISTO PARA USAR!
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header" id="chatHeader">
+            <div class="header-left">
+                <span class="header-icon">💬</span>
+                <span class="header-title">Chat Avanzado</span>
+            </div>
+            <div class="header-right">
+                <span class="online-indicator">
+                    <span class="pulse"></span>
+                    En línea
+                </span>
+            </div>
+        </div>
+        
+        <div class="messages-container" id="messagesContainer">
+            <div class="welcome-message">
+                <div class="welcome-icon">🎮</div>
+                <h2>¡Bienvenido al Chat!</h2>
+                <p>Presiona <kbd>T</kbd> para escribir un mensaje</p>
+                <p class="welcome-hint">Escribe <span class="highlight">/</span> para ver comandos disponibles</p>
+            </div>
+        </div>
+        
+        <div class="input-container" id="inputContainer">
+            <div class="suggestions" id="suggestions"></div>
+            <div class="input-wrapper">
+                <span class="input-icon">✏️</span>
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    placeholder="Escribe un mensaje o usa /comando..."
+                    maxlength="500"
+                    autocomplete="off"
+                />
+                <span class="char-counter" id="charCounter">0/500</span>
+            </div>
+            <div class="input-hints">
+                <span class="hint"><kbd>Enter</kbd> Enviar</span>
+                <span class="hint"><kbd>ESC</kbd> Cerrar</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
