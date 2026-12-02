@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QB Advanced Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="chat" class="hidden">
+    <div class="chat-header">
+      <div class="brand">qb-advanced-chat</div>
+      <div class="channels">
+        <button data-chan="ic" class="active">IC</button>
+        <button data-chan="ooc">OOC</button>
+        <button data-chan="job">Job</button>
+        <button data-chan="staff">Staff</button>
+        <button data-chan="pm">PM</button>
+      </div>
+      <button id="close" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="messages" class="messages"></div>
+    <div class="composer">
+      <input id="input" type="text" placeholder="Escribe un mensaje..." autocomplete="off" />
+      <select id="proximity">
+        <option value="normal">Normal</option>
+        <option value="whisper">Susurro</option>
+        <option value="shout">Grito</option>
+      </select>
+      <input id="pmTarget" type="number" inputmode="numeric" placeholder="ID" min="1" style="display:none; width: 90px;" />
+      <button id="send">Enviar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
